@@ -4,11 +4,19 @@
 package org.example;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
+
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.Arrays;
+
 class AppTest {
-    @Test void appHasAGreeting() {
-        App classUnderTest = new App();
-        assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
+    @Test void appRequiresArgs() {
+        assertThrows(
+            ArrayIndexOutOfBoundsException.class,
+            ()  -> {
+                App.main(new String[]{});
+            }
+        );
     }
 }
