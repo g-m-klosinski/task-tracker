@@ -1,5 +1,8 @@
 package org.example;
 
+import java.util.Set;
+import java.util.TreeSet;
+
 public class App {
     public static void main(String[] args) {
         final String PROJECT_NAME = "task-tracker";
@@ -24,25 +27,44 @@ public class App {
 
         String command = args[0];
 
+        final Set<String> commandList = new TreeSet<>();
+
+        commandList.add("list");
+        commandList.add("mark-in-progress");
+        commandList.add("mark-done");
+        commandList.add("add");
+        commandList.add("update");
+        commandList.add("delete");
+        commandList.add("--help");
+
+        if (!commandList.contains(command)) {
+            final String UNRECOGNITION = String.format(
+                    UNRECOGNITION_FORMAT,
+                    command);
+            System.out.println(UNRECOGNITION);
+            System.out.println(USAGE);
+            System.out.println(HELP_REFERENCE);
+
+            return;
+        }
+
+        if (command.equals("--help")) {
+            System.out.println(USAGE);
+            System.out.println(HELP);
+        }
+
+        Repository tasks = new Repository("tasks.json");
+
         switch (command) {
             case "list":
-                System.out.println("Do something");
-                System.out.println("Do something else");
-                break;
-
-            case "--help":
-                System.out.println(USAGE);
-                System.out.println(HELP);
+                tasks.list();
                 break;
 
             default:
-                final String UNRECOGNITION = String.format(
-                        UNRECOGNITION_FORMAT,
-                        command);
-                System.out.println(UNRECOGNITION);
-                System.out.println(USAGE);
-                System.out.println(HELP_REFERENCE);
-                break;
+                throw new RuntimeException(
+                        String.format(
+                                "'%s' command is missing a handler code",
+                                command));
         }
     }
 }
