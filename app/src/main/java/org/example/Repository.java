@@ -21,7 +21,8 @@ public class Repository {
         try (Scanner scanner = new Scanner(file)) {
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
-                tasks.add(new Task(line));
+                String[] fields = line.split("\t", -1);
+                tasks.add(new Task(fields));
             }
         } catch (Exception e) {
             // TODO: handle exception

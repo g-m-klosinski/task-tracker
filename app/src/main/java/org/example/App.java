@@ -53,7 +53,7 @@ public class App {
             System.out.println(HELP);
         }
 
-        Repository tasks = new Repository("tasks.json");
+        Repository tasks = new Repository("tasks.tsv");
 
         switch (command) {
             case "list":
