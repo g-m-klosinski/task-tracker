@@ -10,3 +10,6 @@ build
 # Ignore IDE files
 .idea
 .vscode
+
+# Ignore data files
+*.tsv
