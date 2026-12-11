@@ -5,7 +5,7 @@ import java.util.TreeSet;
 
 public class App {
     public static void main(String[] args) {
-        final String PROJECT_NAME = "task-tracker";
+        final String PROJECT_NAME = "task-cli";
 
         final String USAGE = String.format(
                 "USAGE: %s <command> [<args>]",
@@ -60,6 +60,8 @@ public class App {
                 tasks.list();
                 break;
 
+								case "add":
+									
             default:
                 throw new RuntimeException(
                         String.format(

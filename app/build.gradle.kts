@@ -33,7 +33,7 @@ java {
 }
 
 application {
-applicationName = "task-tracker"
+applicationName = "task-cli"
 
     // Define the main class for the application.
     mainClass = "org.example.App"
