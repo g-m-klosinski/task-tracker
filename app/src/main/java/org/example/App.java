@@ -4,69 +4,84 @@ import java.util.Set;
 import java.util.TreeSet;
 
 public class App {
-    public static void main(String[] args) {
-        final String PROJECT_NAME = "task-cli";
+	final static String PROJECT_NAME = "task-cli";
 
-        final String USAGE = String.format(
-                "USAGE: %s <command> [<args>]",
-                PROJECT_NAME);
-        final String UNRECOGNITION_FORMAT = String.format(
-                "%s: unrecognized option '%%s'",
-                PROJECT_NAME);
-        final String HELP_REFERENCE = String.format(
-                "Try '%s --help' for more information.",
-                PROJECT_NAME);
-        final String HELP = """
-                Manages tasks.""";
+	final static String USAGE = String.format(
+			"USAGE: %s <command> [<args>]",
+			PROJECT_NAME);
+	final static String UNRECOGNITION_FORMAT = String.format(
+			"%s: unrecognized option '%%s'",
+			PROJECT_NAME);
+	final static String HELP_REFERENCE = String.format(
+			"Try '%s --help' for more information.",
+			PROJECT_NAME);
+	final static String HELP = """
+			Manages tasks.""";
 
-        if (args.length < 1) {
-            System.out.println(USAGE);
-            System.out.println(HELP_REFERENCE);
-            return;
-        }
+	public static void main(String[] args) {
+		validateArguments(args);
 
-        String command = args[0];
+		handleCommand(args);
 
-        final Set<String> commandList = new TreeSet<>();
+	}
 
-        commandList.add("list");
-        commandList.add("mark-in-progress");
-        commandList.add("mark-done");
-        commandList.add("add");
-        commandList.add("update");
-        commandList.add("delete");
-        commandList.add("--help");
+	private static boolean validateArguments(String[] args) {
 
-        if (!commandList.contains(command)) {
-            final String UNRECOGNITION = String.format(
-                    UNRECOGNITION_FORMAT,
-                    command);
-            System.out.println(UNRECOGNITION);
-            System.out.println(USAGE);
-            System.out.println(HELP_REFERENCE);
+		if (args.length < 1) {
+			System.out.println(USAGE);
+			System.out.println(HELP_REFERENCE);
+			return false;
+		}
 
-            return;
-        }
+		final Set<String> commandList = new TreeSet<>();
+		
+		commandList.add("list");
+		commandList.add("mark-in-progress");
+		commandList.add("mark-done");
+		commandList.add("add");
+		commandList.add("update");
+		commandList.add("delete");
+		commandList.add("--help");
+		
+		String command = args[0];
 
-        if (command.equals("--help")) {
-            System.out.println(USAGE);
-            System.out.println(HELP);
-        }
+		if (!commandList.contains(command)) {
+			final String UNRECOGNITION = String.format(
+					UNRECOGNITION_FORMAT,
+					command);
+			System.out.println(UNRECOGNITION);
+			System.out.println(USAGE);
+			System.out.println(HELP_REFERENCE);
 
-        Repository tasks = new Repository("tasks.tsv");
+			return false;
+		}
 
-        switch (command) {
-            case "list":
-                tasks.list();
-                break;
+		return true;
+	}
 
-								case "add":
-									
-            default:
-                throw new RuntimeException(
-                        String.format(
-                                "'%s' command is missing a handler code",
-                                command));
-        }
-    }
+	public static void handleCommand(String[] args) {
+		String command = args[0];
+
+		if (command.equals("--help")) {
+			System.out.println(USAGE);
+			System.out.println(HELP);
+		}
+
+		Repository tasks = new Repository("tasks.tsv");
+
+		switch (command) {
+			case "list":
+				tasks.list();
+				break;
+
+			case "add":
+				break;
+
+			default:
+				throw new RuntimeException(
+						String.format(
+								"'%s' command is missing a handler code",
+								command));
+		}
+	}
 }
