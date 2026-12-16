@@ -4,6 +4,9 @@
 # Ignore Gradle build output directory
 build
 
+# Ignore VS Code build output directory
+app/bin
+
 # Ignore Kotlin plugin data
 .kotlin
 
