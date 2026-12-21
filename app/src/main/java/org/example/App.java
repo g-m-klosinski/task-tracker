@@ -13,26 +13,38 @@ public class App {
 			"%s: missing arguments for %%s",
 			PROJECT_NAME);
 	final static String HELP_REFERENCE = String.format(
-			"Try '%s --help' for more information.",
+			"Try '%s help' for more information.",
 			PROJECT_NAME);
 	final static String HELP = """
 			Manages tasks.""";
 
 	public static void main(String[] args) {
-		try {
-			String command = args[0];
-
-			if (command.equals("help")) {
-				System.out.println(USAGE);
-				System.out.println(HELP);
-			}
-
-			Repository tasks = new Repository("tasks.tsv");
-
-			tasks.handle(args);
-		} catch (IndexOutOfBoundsException exception) {
+		if (args.length == 0) {
 			System.out.println(USAGE);
 			System.out.println(HELP_REFERENCE);
-		} 
+			return;
+		}
+
+		String command = args[0];
+
+		if (command.equals("help")) {
+			System.out.println(USAGE);
+			System.out.println(HELP);
+			return;
+		}
+
+		TaskList tasks = new TaskList("tasks.tsv");
+
+		switch (command) {
+			case "add":
+				System.out.println("add called");
+				break;
+
+			default:
+				System.out.println(
+						String.format(VALIDITY_FORMAT, "command", command));
+				System.out.println(HELP_REFERENCE);
+				break;
+		}
 	}
 }

@@ -5,7 +5,7 @@ package org.example;
  */
 public class Task {
     private String text;
-    private String status;
+    String status;
     private int creationTime;
     private int updateTime;
 
