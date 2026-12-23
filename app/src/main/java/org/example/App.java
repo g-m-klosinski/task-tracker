@@ -42,7 +42,15 @@ public class App {
 
 		switch (command) {
 			case "add":
-				System.out.println("add called");
+				if (args.length < 2){
+					System.out.println(
+						String.format(MISS_FORMAT, command)
+					);
+					return;
+				}
+				final String text = args[1];
+
+				tasks.add(text);
 				break;
 
 			default:
