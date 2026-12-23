@@ -2,13 +2,16 @@ package org.example;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.Scanner;
-import java.util.ArrayList;
+import java.util.LinkedList;
 
 /**
  * Repository
  */
-public class TaskList extends ArrayList<Task> {
+public class TaskList extends LinkedList<Task> {
 	private File storage;
 
 	public TaskList(String fileName) {
@@ -34,5 +37,21 @@ public class TaskList extends ArrayList<Task> {
 	public void print() {
 		this.stream()
 				.forEach(System.out::println);
+	}
+
+	public void dump() {
+		try {
+			FileWriter writer;
+
+			writer = new FileWriter(storage);
+
+			for (Task task : this) {
+				writer.write(task.toString());;
+			}
+	
+			writer.close();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 	}
 }

@@ -35,6 +35,11 @@ public class App {
 
 		TaskList tasks = new TaskList("tasks.tsv");
 
+		if (command.equals("list")) {
+			tasks.print();
+			return;
+		}
+
 		switch (command) {
 			case "add":
 				System.out.println("add called");
@@ -44,7 +49,9 @@ public class App {
 				System.out.println(
 						String.format(VALIDITY_FORMAT, "command", command));
 				System.out.println(HELP_REFERENCE);
-				break;
+				return;
 		}
+
+		tasks.dump();
 	}
 }

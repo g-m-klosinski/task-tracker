@@ -18,6 +18,8 @@ public class Task {
 
     @Override
     public String toString() {
-        return text;
+        return String.format(
+            "%s\t%s\t%d\t%d",
+            text, status, creationTime, updateTime);
     }
 }
