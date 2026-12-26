@@ -18,7 +18,9 @@ public class TaskList extends LinkedList<Task> {
 
 	public TaskList(String fileName) {
 		storage = new File(fileName);
+	}
 
+	private void fetch() {
 		if (!storage.exists()) {
 			return;
 		}
@@ -28,7 +30,6 @@ public class TaskList extends LinkedList<Task> {
 			scanner = new Scanner(storage);
 		} catch (FileNotFoundException e) {
 			return;
-
 		}
 		Stream<MatchResult> tasks = scanner.findAll("\\{[^{}]*\\}");
 
@@ -67,6 +68,17 @@ public class TaskList extends LinkedList<Task> {
 	}
 
 	public void add(String text) {
+		fetch();
 		add(new Task(size(), text));
 	}
+
+	public void list() {
+		fetch();
+		print();
+	}
+
+    public void list(String string) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'list'");
+    }
 }
