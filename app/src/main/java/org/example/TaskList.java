@@ -4,8 +4,10 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.Scanner;
+import java.util.regex.MatchResult;
+import java.util.stream.Stream;
+import java.util.Iterator;
 import java.util.LinkedList;
 
 /**
@@ -26,25 +28,17 @@ public class TaskList extends LinkedList<Task> {
 			scanner = new Scanner(storage);
 		} catch (FileNotFoundException e) {
 			return;
-		}
-		while (scanner.hasNextLine()) {
-			String line = scanner.nextLine();
-			String[] fields = line.split("\t", -1);
 
-			Task.Status status = Task.stringToStatus(fields[2]);
-
-			add(new Task(
-					Integer.parseInt(fields[0]),
-					fields[1],
-					status,
-					Integer.parseInt(fields[3]),
-					Integer.parseInt(fields[4])));
 		}
+		Stream<MatchResult> tasks = scanner.findAll("\\{[^{}]*\\}");
+
+		tasks.forEach(result -> this.add(Task.fromJson(result.group())));
+		scanner.close();
 	}
 
 	public void print() {
 		this.stream()
-				.map(Task::toPrettyString)
+				.map(task -> task.toPrettyString())
 				.forEach(System.out::println);
 	}
 
@@ -54,10 +48,17 @@ public class TaskList extends LinkedList<Task> {
 
 			writer = new FileWriter(storage);
 
-			for (Task task : this) {
-				writer.write(task.toString());
+			writer.write("[\n");
+
+			for (Iterator<Task> it = iterator(); it.hasNext();) {
+				writer.write(it.next().toJson());
+				if (it.hasNext()) {
+					writer.write(",");
+				}
 				writer.write("\n");
 			}
+
+			writer.write("]");
 
 			writer.close();
 		} catch (IOException e) {

@@ -33,7 +33,7 @@ public class App {
 			return;
 		}
 
-		TaskList tasks = new TaskList("tasks.tsv");
+		TaskList tasks = new TaskList("tasks.json");
 
 		if (command.equals("list")) {
 			tasks.print();

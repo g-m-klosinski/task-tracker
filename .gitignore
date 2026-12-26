@@ -15,4 +15,4 @@ app/bin
 .vscode
 
 # Ignore data files
-*.tsv
+*.json

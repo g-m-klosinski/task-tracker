@@ -1,22 +1,21 @@
 package org.example;
 
+import java.util.Scanner;
+import java.util.regex.MatchResult;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 /**
  * Task
  */
 public class Task {
-    public enum Status {
-        DONE,
-        TODO,
-        IN_PROGRESS
-    };
-    
     private int id;
     private String text;
-    Status status;
+    private String status;
     private int creationTime;
     private int updateTime;
 
-    public Task(int id, String text, Status status, int creationTime, int updateTime) {
+    public Task(int id, String text, String status, int creationTime, int updateTime) {
         this.id = id;
         this.text = text;
         this.status = status;
@@ -27,44 +26,24 @@ public class Task {
     public Task(int id, String text) {
         this.id = id;
         this.text = text;
-        status = Status.TODO;
+        status = "todo";
         creationTime = updateTime = getCurrentEpochTime();
-    }
-
-    public static Status stringToStatus(String string) {
-        switch (string) {
-            case "done":
-                return Status.DONE;
-
-            case "todo":
-                return Status.TODO;
-
-            default:
-                return Status.IN_PROGRESS;
-        }
-    }
-
-    public static String statusToString(Status status) {
-        switch (status) {
-            case DONE:
-                return "done";
-
-            case TODO:
-                return "todo";
-
-            default:
-                return "in-progress";
-        }
     }
 
     private int getCurrentEpochTime() {
         return 5;
     }
 
-    @Override
-    public String toString() {
+    public String toJson() {
         return String.format(
-                "%d\t%s\t%s\t%d\t%d",
+                """
+                        {
+                            "id": %d,
+                            "text": "%s",
+                            "status": "%s",
+                            "creation time": %d,
+                            "update time": %d
+                        }""",
                 id,
                 text,
                 status,
@@ -72,15 +51,42 @@ public class Task {
                 updateTime);
     }
 
+    public static Task fromJson(String json) {
+        Scanner scanner = new Scanner(json);
+
+        Stream<MatchResult> fields = scanner.findAll(
+                "\\\"(?:id|text|status|creation time|update time)\\\"\\s*:\\s*(\\\"[^\\\"]*\\\"|-?\\d+)");
+
+        String[] fieldArray = fields
+                .map(field -> {
+                    String value = field.group(1);
+                    if (value.startsWith("\"") && value.endsWith("\"")) {
+                        return value.substring(1, value.length() - 1);
+                    }
+                    return value;
+                })
+                .collect(Collectors.toList())
+                .toArray(String[]::new);
+
+        scanner.close();
+
+        return new Task(
+            Integer.parseInt(fieldArray[0]),
+            fieldArray[1],
+            fieldArray[2],
+            Integer.parseInt(fieldArray[3]),
+            Integer.parseInt(fieldArray[4])
+        );
+    }
+
     public String toPrettyString() {
         return String.format(
-            "%d\t%s\t%s\t%s\t%s",
-            id,
-            text,
-            statusToString(status),
-            formatEpochTime(creationTime),
-            formatEpochTime(updateTime)
-        );
+                "%d\t%s\t%s\t%s\t%s",
+                id,
+                text,
+                status,
+                formatEpochTime(creationTime),
+                formatEpochTime(updateTime));
     }
 
     private String formatEpochTime(int fromEpoch) {
