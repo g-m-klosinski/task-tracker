@@ -31,7 +31,7 @@ public class Task {
     }
 
     private int getCurrentEpochTime() {
-        // todo: implement this method to return the current epoch time in seconds
+        // e-todo: implement this method to return the current epoch time in seconds
         return 5;
     }
 
@@ -53,7 +53,7 @@ public class Task {
     }
 
     public static Task fromJson(String json) {
-        // todo: shorten this method
+        // e-todo: shorten this method
         Scanner scanner = new Scanner(json);
 
         Stream<MatchResult> fields = scanner.findAll(
@@ -91,7 +91,7 @@ public class Task {
     }
 
     private String formatEpochTime(int fromEpoch) {
-        // todo: implement this method to return a human-readable date string from the
+        // e-todo: implement this method to return a human-readable date string from the
         // epoch time
         return "Monday";
     }
