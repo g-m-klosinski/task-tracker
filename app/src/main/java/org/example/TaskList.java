@@ -77,8 +77,11 @@ public class TaskList extends LinkedList<Task> {
 		print();
 	}
 
-    public void list(String string) {
-        // e-todo: Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'list'");
-    }
+    public void list(String status) {
+		fetch();
+		this.stream()
+		.filter(task -> task.status.equals(status))
+		.map(task -> task.toPrettyString())
+		.forEach(System.out::println);
+	}
 }
