@@ -1,5 +1,9 @@
 package org.example;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 import java.util.regex.MatchResult;
 import java.util.stream.Collectors;
@@ -11,9 +15,9 @@ import java.util.stream.Stream;
 public class Task {
     private int id;
     private String text;
-    private String status;
-    private int creationTime;
-    private int updateTime;
+    public String status;
+    private long creationTime;
+    private long updateTime;
 
     public Task(int id, String text, String status, int creationTime, int updateTime) {
         this.id = id;
@@ -30,9 +34,9 @@ public class Task {
         creationTime = updateTime = getCurrentEpochTime();
     }
 
-    private int getCurrentEpochTime() {
-        // e-todo: implement this method to return the current epoch time in seconds
-        return 5;
+    private long getCurrentEpochTime() {
+        Instant now = Instant.now();
+        return now.getEpochSecond();
     }
 
     public String toJson() {
@@ -90,9 +94,11 @@ public class Task {
                 formatEpochTime(updateTime));
     }
 
-    private String formatEpochTime(int fromEpoch) {
-        // e-todo: implement this method to return a human-readable date string from the
-        // epoch time
-        return "Monday";
+    private String formatEpochTime(long fromEpoch) {
+        Instant instant = Instant.ofEpochSecond(fromEpoch);
+        ZoneId zoneId = ZoneId.systemDefault();
+        LocalDateTime localDateTime = instant.atZone(zoneId).toLocalDateTime();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM yy HH:mm");
+        return localDateTime.format(formatter);
     }
 }
